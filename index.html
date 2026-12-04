@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Printing GC | Custom 3D Printing Gold Coast & Australia</title>
+  <title>3D Printing GC | Shop 3D Prints & Custom Printing Gold Coast</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -15,17 +15,11 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #22c55e;
+      --xmas: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -34,23 +28,25 @@
       line-height: 1.6;
     }
 
-    /* Navigation */
+    /* Header & Mode Switcher */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 17, 32, 0.9);
+      background: rgba(11, 17, 32, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -61,29 +57,47 @@
       text-decoration: none;
     }
 
-    .logo span {
-      color: var(--primary);
+    .logo span { color: var(--primary); }
+
+    .mode-switch {
+      display: flex;
+      background: var(--surface);
+      padding: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
 
-    nav a {
+    .mode-btn {
+      padding: 0.55rem 1.1rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
       color: var(--muted);
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    nav a:hover {
-      color: var(--text);
+    .mode-btn.active {
+      background: var(--primary);
+      color: #0b1120;
     }
 
-    /* Hero Section */
-    .hero {
-      max-width: 1100px;
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Shared Layout */
+    .container {
+      max-width: 1150px;
       margin: 0 auto;
-      padding: 5rem 1.5rem 4rem;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .hero {
       text-align: center;
+      padding: 2.5rem 1rem 2rem;
     }
 
     .badge {
@@ -95,41 +109,181 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
       font-weight: 800;
       line-height: 1.15;
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.75rem;
       letter-spacing: -1px;
     }
 
     .hero p {
-      max-width: 640px;
-      margin: 0 auto 2rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
 
-    .hero-buttons {
+    /* Category Filter Tabs (Consumer) */
+    .category-bar {
       display: flex;
-      gap: 1rem;
       justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .cat-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover { border-color: var(--primary); }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #0b1120;
+      border-color: var(--primary);
+    }
+
+    /* Consumer Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      background: #17233c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cat-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 17, 32, 0.85);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Colour Swatches */
+    .colour-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .colour-label span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
     }
 
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .swatch:hover { transform: scale(1.15); }
+    .swatch.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    /* Buttons */
     .btn {
       display: inline-block;
-      padding: 0.85rem 1.75rem;
+      padding: 0.75rem 1.25rem;
       border-radius: 8px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      text-align: center;
       transition: all 0.2s;
+      margin-top: auto;
     }
 
     .btn-primary {
@@ -137,10 +291,7 @@
       color: #0b1120;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-secondary {
       background: var(--surface);
@@ -148,34 +299,23 @@
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-    }
-
-    /* Sections */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem;
-    }
-
+    /* Commercial Section Styles */
+    .section-block { padding: 3rem 0; }
     .section-title {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
       text-align: center;
     }
-
     .section-subtitle {
       color: var(--muted);
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
       max-width: 600px;
       margin-left: auto;
       margin-right: auto;
     }
 
-    /* Grid Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -186,34 +326,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.75rem;
-      transition: transform 0.2s, border-color 0.2s;
+      padding: 1.6rem;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-    }
-
-    .card-icon {
-      font-size: 1.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    .card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
 
     .tag {
       display: inline-block;
-      margin-top: 1rem;
-      font-size: 0.8rem;
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--primary);
       background: rgba(56, 189, 248, 0.1);
@@ -221,16 +344,9 @@
       border-radius: 6px;
     }
 
-    /* How It Works */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
     .step-num {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       background: var(--primary);
       color: #0b1120;
       font-weight: 800;
@@ -238,40 +354,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
-    /* Quote Form */
+    /* Forms & Modal */
     .quote-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2.5rem;
+      padding: 2rem;
       max-width: 680px;
       margin: 0 auto;
     }
 
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: var(--text);
-    }
+    .form-group { margin-bottom: 1.15rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; }
 
     input, select, textarea {
       width: 100%;
-      padding: 0.75rem 1rem;
+      padding: 0.72rem 0.95rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -285,235 +392,434 @@
       gap: 1rem;
     }
 
-    .payment-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 1rem;
-      text-align: center;
-    }
-
-    .status-msg {
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 8px;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid var(--accent);
-      color: #bbf7d0;
+    /* Quick Order Modal (Consumer) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
       display: none;
-      text-align: center;
-      font-weight: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
     }
 
-    /* Footer */
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      max-width: 440px;
+      width: 100%;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
+      padding: 2rem 1.5rem;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-top: 3rem;
     }
 
     @media (max-width: 600px) {
-      nav { display: none; }
       .form-row { grid-template-columns: 1fr; }
-      .quote-box { padding: 1.5rem; }
+      .nav-container { justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Top Navigation & Mode Toggle -->
   <header>
     <div class="nav-container">
       <a href="#" class="logo">3D Printing <span>GC</span></a>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#materials">Materials</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#quote">Get a Quote</a>
-      </nav>
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="switchMode('consumer', this)">Shop Prints</button>
+        <button class="mode-btn" onclick="switchMode('commercial', this)">Custom & Commercial</button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="badge">Gold Coast Local Pickup & Australia-Wide Shipping</div>
-    <h1>Precision Custom 3D Printing On Demand</h1>
-    <p>From durable replacement parts and prototypes to custom gifts and batch runs. Send us your STL file or idea for a fast, obligation-free quote.</p>
-    <div class="hero-buttons">
-      <a href="#quote" class="btn btn-primary">Request a Free Quote</a>
-      <a href="#materials" class="btn btn-secondary">Explore Materials</a>
+  <!-- ========================================================= -->
+  <!-- VIEW 1: CONSUMER STOREFRONT (PICTURES & COLOURS ONLY)     -->
+  <!-- ========================================================= -->
+  <main id="consumerView" class="view-section active">
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Gold Coast Local Pickup & AusPost Shipping</div>
+        <h1>Ready-to-Print Everyday Gear & Gifts</h1>
+        <p>Pick a design, choose your colour, and place an order in seconds.</p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="category-bar">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">All Items</button>
+        <button class="cat-btn" onclick="filterCategory('main', this)">Main</button>
+        <button class="cat-btn" onclick="filterCategory('function', this)">Function</button>
+        <button class="cat-btn" onclick="filterCategory('figurines', this)">Figurines</button>
+        <button class="cat-btn" onclick="filterCategory('christmas', this)">Christmas Stuff</button>
+      </div>
+
+      <!-- Product Grid (Rendered by JavaScript below) -->
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: COMMERCIAL & CUSTOM STL QUOTE SITE                -->
+  <!-- ========================================================= -->
+  <main id="commercialView" class="view-section">
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Gold Coast Local Pickup & Australia-Wide Shipping</div>
+        <h1>Precision Custom 3D Printing On Demand</h1>
+        <p>From durable replacement parts and prototypes to custom batch runs. Send us your STL file or idea for a fast, obligation-free quote.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="#quote" class="btn btn-primary">Request a Free Quote</a>
+          <a href="#materials" class="btn btn-secondary">Explore Materials</a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div id="services" class="section-block">
+        <h2 class="section-title">What We Print</h2>
+        <p class="section-subtitle">High-accuracy FDM 3D printing calibrated for strength, clean layer lines, and tight tolerances.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Replacement Parts</h3>
+            <p>Broken brackets, clips, knobs, and custom mounts printed in tough, heat-resistant filaments.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📐</div>
+            <h3>Rapid Prototyping</h3>
+            <p>Test your product ideas quickly before committing to expensive injection moulding.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3>Cosplay, Gaming & Props</h3>
+            <p>Detailed figurines, tabletop terrain, controller stands, and custom display pieces.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Small Batch Runs</h3>
+            <p>Need 10 to 100 identical parts for your business or event? Discounted multi-unit pricing available.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materials -->
+      <div id="materials" class="section-block">
+        <h2 class="section-title">Filaments & Materials</h2>
+        <p class="section-subtitle">Choose the right plastic for your project's strength, flexibility, and environment.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>PLA / PLA+</h3>
+            <p>Crisp detail, smooth finish, and wide colour range. Ideal for models, prototypes, and indoor items.</p>
+            <span class="tag">Best for Detail & Display</span>
+          </div>
+          <div class="card">
+            <h3>PETG</h3>
+            <p>Strong, impact-resistant, and moisture-tolerant. Great for functional brackets, outdoor gear, and mechanical parts.</p>
+            <span class="tag">Best All-Rounder</span>
+          </div>
+          <div class="card">
+            <h3>ASA / ABS</h3>
+            <p>High heat and UV resistance built to handle harsh Australian sun and automotive interiors.</p>
+            <span class="tag">Best for Heat & Outdoors</span>
+          </div>
+          <div class="card">
+            <h3>TPU (Flexible)</h3>
+            <p>Rubber-like durability that bends without snapping. Perfect for gaskets, bumpers, phone cases, and vibration dampers.</p>
+            <span class="tag">Flexible & Tough</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div id="how-it-works" class="section-block">
+        <h2 class="section-title">How Ordering Works</h2>
+        <p class="section-subtitle">Simple, transparent pricing with zero hidden fees.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Send Your File</h3>
+            <p>Share a link to your `.stl` or `.3mf` file (from Printables, Thingiverse, MakerWorld, or Google Drive) below.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Get an Exact Quote</h3>
+            <p>We slice your model and reply with an exact price in AUD based on filament weight and print time.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Print & Collect</h3>
+            <p>Once approved, we print your order and arrange Gold Coast pickup or tracked AusPost delivery.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote Form -->
+      <div id="quote" class="section-block">
+        <h2 class="section-title">Request a Custom Quote</h2>
+        <p class="section-subtitle">Fill out the details below and we'll get back to you within 24 hours.</p>
+        <div class="quote-box">
+          <form id="quoteForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Alex Smith" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="alex@example.com.au" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="material">Preferred Material</label>
+                <select id="material">
+                  <option value="PLA+">PLA+ (Standard / Display)</option>
+                  <option value="PETG">PETG (Strong / Functional)</option>
+                  <option value="ASA">ASA (Outdoor / Heat Resistant)</option>
+                  <option value="TPU">TPU (Flexible Rubber)</option>
+                  <option value="Not Sure">Not Sure — Recommend One</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="colour">Colour & Quantity</label>
+                <input type="text" id="colour" placeholder="e.g. Matte Black, Qty: 2" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fileLink">Link to 3D File (Optional)</label>
+              <input type="url" id="fileLink" placeholder="https://www.printables.com/model/... or Google Drive link">
+            </div>
+            <div class="form-group">
+              <label for="details">Project Notes / Dimensions</label>
+              <textarea id="details" rows="4" placeholder="Tell us about your project, desired size, strength requirements, or Gold Coast pickup vs AusPost shipping..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Quote Request</button>
+            <p style="font-size:0.85rem; color:var(--muted); margin-top:1rem; text-align:center;">
+              PayID, Bank Transfer, and Card accepted once your quote is approved.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple Consumer Order Pop-up -->
+  <div id="orderModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle" style="margin-bottom:0.25rem;">Order Item</h3>
+      <p id="modalSummary" style="color:var(--primary); font-weight:600; font-size:0.92rem; margin-bottom:1.25rem;"></p>
+      
+      <form id="consumerOrderForm">
+        <div class="form-group">
+          <label for="custName">Your Name</label>
+          <input type="text" id="custName" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="custQty">Quantity</label>
+          <input type="number" id="custQty" value="1" min="1" max="50" required>
+        </div>
+        <div class="form-group">
+          <label for="custDelivery">Pickup or Shipping</label>
+          <select id="custDelivery">
+            <option value="Gold Coast Pickup">Gold Coast Local Pickup (Free)</option>
+            <option value="AusPost Shipping">AusPost Tracked Shipping</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Place Order</button>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0.8rem; text-align:center;">
+          Pay via PayID or Bank Transfer when confirmed.
+        </p>
+      </form>
     </div>
   </div>
 
-  <!-- Services -->
-  <section id="services">
-    <h2 class="section-title">What We Print</h2>
-    <p class="section-subtitle">High-accuracy FDM 3D printing calibrated for strength, clean layer lines, and tight tolerances.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">⚙️</div>
-        <h3>Replacement Parts</h3>
-        <p>Broken brackets, clips, knobs, and custom mounts printed in tough, heat-resistant filaments.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📐</div>
-        <h3>Rapid Prototyping</h3>
-        <p>Test your product ideas quickly before committing to expensive injection moulding.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎮</div>
-        <h3>Cosplay, Gaming & Props</h3>
-        <p>Detailed figurines, tabletop terrain, controller stands, and custom display pieces.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📦</div>
-        <h3>Small Batch Runs</h3>
-        <p>Need 10 to 100 identical parts for your business or event? Discounted multi-unit pricing available.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Materials -->
-  <section id="materials">
-    <h2 class="section-title">Filaments & Materials</h2>
-    <p class="section-subtitle">Choose the right plastic for your project's strength, flexibility, and environment.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>PLA / PLA+</h3>
-        <p>Crisp detail, smooth finish, and wide colour range. Ideal for models, prototypes, and indoor items.</p>
-        <span class="tag">Best for Detail & Display</span>
-      </div>
-      <div class="card">
-        <h3>PETG</h3>
-        <p>Strong, impact-resistant, and moisture-tolerant. Great for functional brackets, outdoor gear, and mechanical parts.</p>
-        <span class="tag">Best All-Rounder</span>
-      </div>
-      <div class="card">
-        <h3>ASA / ABS</h3>
-        <p>High heat and UV resistance built to handle harsh Australian sun and automotive interiors.</p>
-        <span class="tag">Best for Heat & Outdoors</span>
-      </div>
-      <div class="card">
-        <h3>TPU (Flexible)</h3>
-        <p>Rubber-like durability that bends without snapping. Perfect for gaskets, bumpers, phone cases, and vibration dampers.</p>
-        <span class="tag">Flexible & Tough</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section id="how-it-works">
-    <h2 class="section-title">How Ordering Works</h2>
-    <p class="section-subtitle">Simple, transparent pricing with zero hidden fees.</p>
-    <div class="steps">
-      <div class="card">
-        <div class="step-num">1</div>
-        <h3>Send Your File</h3>
-        <p>Share a link to your `.stl` or `.3mf` file (from Printables, Thingiverse, MakerWorld, or Google Drive) below.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">2</div>
-        <h3>Get an Exact Quote</h3>
-        <p>We slice your model and reply with an exact price in AUD based on filament weight and print time.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">3</div>
-        <h3>Print & Collect</h3>
-        <p>Once approved, we print your order and arrange Gold Coast pickup or tracked AusPost delivery.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quote Form -->
-  <section id="quote">
-    <h2 class="section-title">Request a Custom Quote</h2>
-    <p class="section-subtitle">Fill out the details below and we'll get back to you within 24 hours.</p>
-    
-    <div class="quote-box">
-      <form id="quoteForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Alex Smith" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="alex@example.com.au" required>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="material">Preferred Material</label>
-            <select id="material" name="material">
-              <option value="PLA+">PLA+ (Standard / Display)</option>
-              <option value="PETG">PETG (Strong / Functional)</option>
-              <option value="ASA">ASA (Outdoor / Heat Resistant)</option>
-              <option value="TPU">TPU (Flexible Rubber)</option>
-              <option value="Not Sure">Not Sure — Recommend One</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="colour">Colour & Quantity</label>
-            <input type="text" id="colour" name="colour" placeholder="e.g. Matte Black, Qty: 2" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="fileLink">Link to 3D File (Optional)</label>
-          <input type="url" id="fileLink" name="fileLink" placeholder="https://www.printables.com/model/... or Google Drive link">
-        </div>
-
-        <div class="form-group">
-          <label for="details">Project Notes / Dimensions</label>
-          <textarea id="details" name="details" rows="4" placeholder="Tell us about your project, desired size, strength requirements, or if you need pickup on the Gold Coast vs AusPost shipping..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Quote Request</button>
-        <p class="payment-note">PayID, Bank Transfer, and Card accepted once your quote is approved.</p>
-        <div id="statusMsg" class="status-msg"></div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
     <p>&copy; 2026 3D Printing GC &bull; Gold Coast, Queensland, Australia</p>
   </footer>
 
-  <!-- Simple Form Script -->
   <script>
-    document.getElementById('quoteForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const material = document.getElementById('material').value;
-      const colour = document.getElementById('colour').value;
-      const fileLink = document.getElementById('fileLink').value || 'None provided';
-      const details = document.getElementById('details').value;
+    // Replace with your real business email address:
+    const BUSINESS_EMAIL = "YOUR_EMAIL@EXAMPLE.COM";
 
-      // Opens the visitor's email app pre-filled with their quote details.
-      // Replace YOUR_EMAIL@EXAMPLE.COM below with your actual business email!
-      const yourEmail = "YOUR_EMAIL@EXAMPLE.COM";
-      const subject = encodeURIComponent(`3D Print Quote Request from ${name}`);
+    // Available filament colours (add or edit hex codes here)
+    const FILAMENT_COLOURS = [
+      { name: "Matte Black", hex: "#1e293b" },
+      { name: "Arctic White", hex: "#f8fafc" },
+      { name: "Ocean Blue", hex: "#0284c7" },
+      { name: "Crimson Red", hex: "#dc2626" },
+      { name: "Forest Green", hex: "#16a34a" },
+      { name: "Silk Gold", hex: "#eab308" }
+    ];
+
+    // Consumer Products List
+    // To add real photos: upload them to an "images" folder in GitHub and change image: "" to image: "images/your-photo.jpg"
+    const PRODUCTS = [
+      // MAIN
+      { id: 1, category: "main", categoryLabel: "Main", name: "Desk Phone Stand", price: "$12", image: "", colours: ["Matte Black", "Arctic White", "Ocean Blue", "Crimson Red"] },
+      { id: 2, category: "main", categoryLabel: "Main", name: "Cable & Cord Organiser", price: "$8", image: "", colours: ["Matte Black", "Arctic White", "Ocean Blue"] },
+      { id: 3, category: "main", categoryLabel: "Main", name: "Toothpaste Tube Squeezer", price: "$7", image: "", colours: ["Arctic White", "Ocean Blue", "Forest Green", "Crimson Red"] },
+      { id: 4, category: "main", categoryLabel: "Main", name: "Stackable Mini Container", price: "$10", image: "", colours: ["Matte Black", "Arctic White", "Silk Gold", "Ocean Blue"] },
+
+      // FUNCTION
+      { id: 5, category: "function", categoryLabel: "Function", name: "AA / AAA Battery Dispenser", price: "$16", image: "", colours: ["Matte Black", "Crimson Red", "Ocean Blue"] },
+      { id: 6, category: "function", categoryLabel: "Function", name: "Custom Mini Car Clip / Mount", price: "$14", image: "", colours: ["Matte Black", "Arctic White"] },
+
+      // FIGURINES
+      { id: 7, category: "figurines", categoryLabel: "Figurines", name: "Low-Poly Pocket Monster", price: "$15", image: "", colours: ["Silk Gold", "Ocean Blue", "Crimson Red", "Forest Green", "Arctic White"] },
+      { id: 8, category: "figurines", categoryLabel: "Figurines", name: "Articulated Desk Dragon", price: "$22", image: "", colours: ["Silk Gold", "Forest Green", "Crimson Red", "Ocean Blue"] },
+
+      // CHRISTMAS STUFF
+      { id: 9, category: "christmas", categoryLabel: "Christmas Stuff", name: "Spiral Tabletop Christmas Tree", price: "$15", image: "", colours: ["Forest Green", "Arctic White", "Silk Gold", "Crimson Red"] },
+      { id: 10, category: "christmas", categoryLabel: "Christmas Stuff", name: "3D Hanging Snowflake Ornament", price: "$6", image: "", colours: ["Arctic White", "Ocean Blue", "Silk Gold"] }
+    ];
+
+    // Track selected colour per product
+    const selectedColours = {};
+    PRODUCTS.forEach(p => selectedColours[p.id] = p.colours[0]);
+
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+
+      const filtered = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      filtered.forEach(product => {
+        const activeColour = selectedColours[product.id];
+
+        const swatchesHtml = product.colours.map(cName => {
+          const colourObj = FILAMENT_COLOURS.find(fc => fc.name === cName) || { hex: "#94a3b8" };
+          const isSelected = cName === activeColour ? "selected" : "";
+          return `<button type="button" class="swatch ${isSelected}" style="background:${colourObj.hex};" title="${cName}" onclick="selectColour(${product.id}, '${cName}')"></button>`;
+        }).join("");
+
+        const imageHtml = product.image
+          ? `<img src="${product.image}" alt="${product.name}">`
+          : `<div style="font-size:2rem; margin-bottom:0.35rem;">📷</div><div>Photo Coming Soon</div>`;
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img">
+            <span class="cat-pill">${product.categoryLabel}</span>
+            ${imageHtml}
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <div class="product-title">${product.name}</div>
+              <div class="product-price">${product.price}</div>
+            </div>
+            <div class="colour-label">Colour: <span id="colour-text-${product.id}">${activeColour}</span></div>
+            <div class="swatches" id="swatches-${product.id}">
+              ${swatchesHtml}
+            </div>
+            <button class="btn btn-primary" onclick="openOrderModal(${product.id})">Order Now</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function selectColour(productId, colourName) {
+      selectedColours[productId] = colourName;
+      document.getElementById(`colour-text-${productId}`).textContent = colourName;
+      const swatchContainer = document.getElementById(`swatches-${productId}`);
+      Array.from(swatchContainer.children).forEach(btn => {
+        btn.classList.toggle("selected", btn.title === colourName);
+      });
+    }
+
+    function filterCategory(category, btn) {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(category);
+    }
+
+    function switchMode(mode, btn) {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.getElementById("consumerView").classList.toggle("active", mode === "consumer");
+      document.getElementById("commercialView").classList.toggle("active", mode === "commercial");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Consumer Order Modal Logic
+    let currentOrderProduct = null;
+
+    function openOrderModal(productId) {
+      currentOrderProduct = PRODUCTS.find(p => p.id === productId);
+      const chosenColour = selectedColours[productId];
+      document.getElementById("modalTitle").textContent = currentOrderProduct.name;
+      document.getElementById("modalSummary").textContent = `${currentOrderProduct.price} each • Colour: ${chosenColour}`;
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    document.getElementById("consumerOrderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const custName = document.getElementById("custName").value;
+      const qty = document.getElementById("custQty").value;
+      const delivery = document.getElementById("custDelivery").value;
+      const chosenColour = selectedColours[currentOrderProduct.id];
+
+      const subject = encodeURIComponent(`New Print Order: ${currentOrderProduct.name} (${chosenColour})`);
       const body = encodeURIComponent(
-        `Name: ${name}\n` +
-        `Reply Email: ${email}\n` +
-        `Material: ${material}\n` +
-        `Colour & Qty: ${colour}\n` +
-        `3D File Link: ${fileLink}\n\n` +
-        `Project Notes:\n${details}`
+        `Customer Name: ${custName}\n` +
+        `Item: ${currentOrderProduct.name} (${currentOrderProduct.price} each)\n` +
+        `Colour: ${chosenColour}\n` +
+        `Quantity: ${qty}\n` +
+        `Delivery Method: ${delivery}\n`
       );
 
-      window.location.href = `mailto:${yourEmail}?subject=${subject}&body=${body}`;
-
-      const status = document.getElementById('statusMsg');
-      status.style.display = 'block';
-      status.textContent = "Opening your email app to send your quote request! (Make sure you updated YOUR_EMAIL@EXAMPLE.COM in the code).";
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+      closeModal();
     });
-  </script>
 
+    // Commercial Quote Form Logic
+    document.getElementById("quoteForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const material = document.getElementById("material").value;
+      const colour = document.getElementById("colour").value;
+      const fileLink = document.getElementById("fileLink").value || "None provided";
+      const details = document.getElementById("details").value;
+
+      const subject = encodeURIComponent(`Custom 3D Print Quote from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nReply Email: ${email}\nMaterial: ${material}\nColour & Qty: ${colour}\n3D File Link: ${fileLink}\n\nNotes:\n${details}`
+      );
+
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    // Initial render
+    renderProducts("all");
+  </script>
 </body>
 </html>
